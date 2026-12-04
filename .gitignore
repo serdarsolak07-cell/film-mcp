@@ -1,0 +1,22 @@
+# Virtualenv and Python leftovers
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# Local data (user-specific sources and last search)
+data/sites.json
+data/last_search.json
+
+# Secrets and local env
+.env
+.env.*
+!.env.example
+
+# Editor / OS
+.DS_Store
+*.swp
+
+# Local backups
+*.yedek-*
