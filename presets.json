@@ -1,0 +1,52 @@
+[
+  {
+    "key": "justwatch",
+    "name": "JustWatch TR",
+    "url": "https://www.justwatch.com/tr",
+    "search_template": "https://www.justwatch.com/tr/arama?q={query}",
+    "notes": "Shows where a title can be streamed",
+    "notes_en": "Shows where a title can be streamed",
+    "notes_tr": "Film veya dizinin hangi platformda izleneceğini gösterir",
+    "render_js": false
+  },
+  {
+    "key": "tmdb",
+    "name": "TMDB",
+    "url": "https://www.themoviedb.org",
+    "search_template": "https://www.themoviedb.org/search?query={query}",
+    "notes": "Movie and TV database, global catalog",
+    "notes_en": "Movie and TV database, global catalog",
+    "notes_tr": "Film veritabanı, küresel katalog",
+    "render_js": true
+  },
+  {
+    "key": "myanimelist",
+    "name": "MyAnimeList",
+    "url": "https://myanimelist.net",
+    "search_template": "https://myanimelist.net/anime.php?q={query}&cat=anime",
+    "notes": "Anime and manga search",
+    "notes_en": "Anime and manga search",
+    "notes_tr": "Anime ve manga araması",
+    "render_js": false
+  },
+  {
+    "key": "beyazperde",
+    "name": "Beyazperde",
+    "url": "https://www.beyazperde.com",
+    "search_template": "https://www.beyazperde.com/aramak/?q={query}",
+    "notes": "Turkish film and TV database",
+    "notes_en": "Turkish film and TV database",
+    "notes_tr": "Türkçe film ve dizi veritabanı",
+    "render_js": true
+  },
+  {
+    "key": "filmweb",
+    "name": "Filmweb",
+    "url": "https://www.filmweb.pl",
+    "search_template": "https://www.filmweb.pl/search?query={query}",
+    "notes": "Polish film database",
+    "notes_en": "Polish film database",
+    "notes_tr": "Polonya film veritabanı",
+    "render_js": true
+  }
+]
