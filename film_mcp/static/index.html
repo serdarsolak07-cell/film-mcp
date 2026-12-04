@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title data-i18n="doc.title">film mcp — personal film search server</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%237c6cff'/%3E%3Ccircle cx='16' cy='16' r='7' fill='none' stroke='white' stroke-width='2'/%3E%3Ccircle cx='16' cy='16' r='2' fill='white'/%3E%3C/svg%3E" />
+<link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+<div class="app">
+  <header class="top">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">
+          <circle cx="12" cy="12" r="9"></circle>
+          <circle cx="12" cy="12" r="5.5"></circle>
+          <circle cx="12" cy="12" r="1.4" fill="currentColor" stroke="none"></circle>
+        </svg>
+      </div>
+      <div>
+        <h1>film mcp</h1>
+        <p data-i18n="brand.tagline">search films and other titles on your own sources</p>
+      </div>
+    </div>
+    <div class="top-actions">
+      <span class="pill" id="server-pill"><span class="dot"></span><span id="server-text" data-i18n="status.connecting">connecting</span></span>
+      <div class="lang-switch" role="group" aria-label="Language" data-i18n-aria="lang.group">
+        <button type="button" data-set-lang="en" aria-pressed="true">EN</button>
+        <button type="button" data-set-lang="tr" aria-pressed="false">TR</button>
+      </div>
+      <button class="ghost" id="btn-config" type="button">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>
+        <span data-i18n="btn.config">MCP setup</span>
+      </button>
+      <button class="ghost icon" id="btn-theme" type="button" data-i18n-title="btn.theme" data-i18n-aria="btn.theme" title="Switch theme" aria-label="Switch theme">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a6.6 6.6 0 0 0 9.8 9.8Z"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <div>
+      <section class="panel">
+        <div class="panel-head">
+          <h2 data-i18n="add.title">Add a source</h2>
+          <span class="count" id="mcp-port">MCP: /mcp</span>
+        </div>
+        <div class="panel-body">
+          <form id="add-form" autocomplete="off">
+            <div class="field">
+              <label for="site-name" data-i18n="add.name">Site name</label>
+              <input class="input" id="site-name" name="name" data-i18n-placeholder="add.name.ph" placeholder="e.g. JustWatch TR" required />
+            </div>
+            <div class="field">
+              <label for="site-url" data-i18n="add.url">Site URL</label>
+              <input class="input" id="site-url" name="url" placeholder="https://site.com" required />
+            </div>
+            <details class="advanced">
+              <summary data-i18n="add.advanced">Advanced: search URL and notes</summary>
+              <div class="field">
+                <label for="site-template" data-i18n="add.template">Search URL (optional)</label>
+                <input class="input" id="site-template" name="search_template" placeholder="https://site.com/search?q={query}" />
+                <span class="hint" data-i18n="add.template.hint">Leave empty to detect it from the site form. {query} is replaced with the search term.</span>
+              </div>
+              <div class="field">
+                <label for="site-notes" data-i18n="add.notes">Notes</label>
+                <input class="input" id="site-notes" name="notes" data-i18n-placeholder="add.notes.ph" placeholder="e.g. mainly English subtitles" />
+              </div>
+              <div class="field">
+                <label for="site-render" data-i18n="add.render">Does the site load with JavaScript?</label>
+                <select class="input" id="site-render" name="render_js">
+                  <option value="auto" data-i18n="add.render.auto">Automatic (render with Chrome if needed)</option>
+                  <option value="always" data-i18n="add.render.always">Always render</option>
+                  <option value="never" data-i18n="add.render.never">Never render (HTTP only)</option>
+                </select>
+              </div>
+            </details>
+            <div class="presets" id="presets"></div>
+            <button class="btn block" id="add-btn" type="submit" style="margin-top:14px" data-i18n="add.submit">Add source and detect</button>
+          </form>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head">
+          <h2 data-i18n="sources.title">Sources</h2>
+          <span class="count" id="sites-count">0</span>
+        </div>
+        <div class="panel-body">
+          <div class="site-list" id="site-list"></div>
+          <div class="empty" id="sites-empty">
+            <h3 data-i18n="sources.empty.title">No sources yet</h3>
+            <p data-i18n="sources.empty.body">Add a site URL; the search address is detected automatically.</p>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <div>
+      <section class="panel">
+        <div class="panel-head">
+          <h2 data-i18n="search.title">Search</h2>
+          <span class="count" id="search-meta" data-i18n="search.meta">on your saved sites</span>
+        </div>
+        <div class="panel-body">
+          <form class="search-box" id="search-form" autocomplete="off">
+            <input class="input" id="q" name="query" data-i18n-placeholder="search.ph" placeholder="Film, series, or title — e.g. The Matrix" required />
+            <button class="btn" id="search-btn" type="submit" data-i18n="search.btn">Search</button>
+          </form>
+          <div class="filters" id="filters"></div>
+          <div id="results">
+            <div class="empty">
+              <h3 data-i18n="ready.title">Ready to search</h3>
+              <p data-i18n="ready.body">All registered sites are searched in parallel, and results are grouped by site.</p>
+              <div class="examples">
+                <code data-i18n="ready.ex1">Chat: "Search for Matrix on my saved sites"</code>
+                <code data-i18n="ready.ex2">Chat: "Save this site as FilmKey: https://filmkey.org"</code>
+                <code data-i18n="ready.ex3">Chat: "Open result 3"</code>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <div class="footer-note">
+    <span><span data-i18n="footer.data">Data is stored locally:</span> <code id="data-file">data/sites.json</code></span>
+    <span>·</span>
+    <span data-i18n="footer.note">It only searches the sites you add; it does not use an external search engine.</span>
+  </div>
+</div>
+
+<div class="modal" id="config-modal" hidden>
+  <div class="modal-card">
+    <div class="modal-head">
+      <h3 data-i18n="modal.title">MCP server setup</h3>
+      <button class="icon-btn" id="btn-close-modal" type="button" data-i18n-aria="modal.close" aria-label="Close" style="margin-left:auto">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+    <div class="modal-body">
+      <p data-i18n="modal.intro">To use this server in a chat client (Claude Desktop, Capy, Cursor, and similar), add the following block to your config file.</p>
+      <h4 data-i18n="modal.stdio">stdio (recommended — works even if the web UI is closed)</h4>
+      <pre class="code" id="cfg-stdio"></pre>
+      <h4 data-i18n="modal.http">HTTP (while the web UI is running)</h4>
+      <pre class="code" id="cfg-http"></pre>
+      <h4 data-i18n="modal.examples_h">Example chat commands</h4>
+      <pre class="code" id="cfg-examples"></pre>
+    </div>
+  </div>
+</div>
+
+<div class="toasts" id="toasts"></div>
+<script src="/static/app.js"></script>
+</body>
+</html>
