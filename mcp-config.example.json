@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "film-arama": {
+      "command": "/PATH/TO/film-mcp/.venv/bin/film-mcp",
+      "env": {
+        "FILM_MCP_LANGUAGE": "en"
+      }
+    }
+  }
+}
