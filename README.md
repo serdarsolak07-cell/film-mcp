@@ -1,5 +1,7 @@
 # film mcp
 
+[![film-mcp MCP server – quality and maintenance score on Glama](https://glama.ai/mcp/servers/serdarsolak07-cell/film-mcp/badges/card.svg)](https://glama.ai/mcp/servers/serdarsolak07-cell/film-mcp)
+
 A personal film and content search assistant. It uses the **search pages of sites you register**, lists results grouped by site, gives you the link, and can open it in your browser. It does not use an external search engine; it only looks at the sources you add.
 
 It has two parts:
@@ -14,7 +16,8 @@ The default interface language is **English**. Turkish is also available; see [L
 ## 1. Quick install
 
 ```bash
-cd "/path/to/film mcp"
+git clone https://github.com/serdarsolak07-cell/film-mcp.git && cd film-mcp
+chmod +x install.sh start-web.sh
 ./install.sh
 ```
 
